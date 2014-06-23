@@ -6,11 +6,38 @@ Below is an explanation of each function, and where applicable, a sample block o
 
 Where applicable, variables will be explained as well.
 
-# Variables
+## Variables
 
 The uint32 variable 'magicNumber' is the magic number written to the start of the packet that has to match at both ends of the connection. The derived classes have their own magic numbers that they use for this purpose.
 
 The bool variable 'hostCurrentlyChangingProperty' is used to determine whether the host is currently changing a property. Using a bool variable this way works due to the InterprocessConnection class being set to send callbacks on the message thread.
 
-# Functions
+## Functions
 
+### connectionMade()
+
+The connectionMade function is called when the socket successfully connects to a remote application. It then generates a notification that the socket has changed.
+
+### connectionLost()
+
+The connectionLost function is called when the socket has disconnected. It then generates a notification that the socket has changed.
+
+### messageReceived( const MemoryBlock& message )
+
+The messageReceived function is called when a message comes in over the socket.
+
+The MemoryBlock parameter is just the JSON string without the magic number or byte count.
+
+First, this function parses the MemoryBlock into a JSON string, and displays it in the appropriate window in the user interface.
+
+It then starts reading properties out of the JSON string. It first does some error checking to make sure this is a valid JSON string. It checks to see if the message has a sequence number, and if it has a status message.  It then checks to see if the sequence number matches a previously sent command's sequence number.
+
+If it does not match, it checks to see if the incoming message is a PropertyChanged message. These can be sent unsolicited by the remote program, so it's okay if the sequence numbers do not match a previously sent command.
+
+Finally, it checks to see if the status is message is set to "OK".
+
+If any of these checks fail, the function returns.
+
+After error checking, the function then checks to see if the incoming message is of a type that it can handle. There are currently two types; PropertyChanged and GetResponse. In both cases, the function handlePropertyChangedMessage is called.
+
+If the incoming message does not match a type that it can handle, the function returns.
