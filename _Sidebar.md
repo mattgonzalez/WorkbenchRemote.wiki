@@ -6,8 +6,8 @@
 * [[Remote Client|Remote-Client]]
   * [[Variables|Remote-Client#wiki-Variables]]
   * [[Functions|Remote-Client#wiki-Functions]]
-    * [[connectionMade()|Remote-Client#wiki-connectionMade()]]
-    * [[connectionLost()|Remote-Client#wiki-connectionLost()]]
+    * [[connectionMade()|Remote-Client#wiki-connectionMade]]
+    * [[connectionLost()|Remote-Client#wiki-connectionLost]]
     * [[messageReceived()|Remote-Client#wiki-messagereceived-const-memoryblock-message-]]
 
 * [[Workbench Controller|Workbench-Controller]]
