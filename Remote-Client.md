@@ -30,9 +30,9 @@ The MemoryBlock parameter is just the JSON string without the magic number or by
 
 First, this function parses the MemoryBlock into a JSON string, and displays it in the appropriate window in the user interface.
 
-It then starts reading properties out of the JSON string. It first does some error checking to make sure this is a valid JSON string. It checks to see if the message has a sequence number, and if it has a status message.  It then checks to see if the sequence number matches a previously sent command's sequence number.
+It then starts reading properties out of the JSON string. It first does some error checking to make sure this is a valid JSON string. It checks to see if the message has a sequence number, and if it has a status message.  
 
-If it does not match, it checks to see if the incoming message is a PropertyChanged message. These can be sent unsolicited by the remote program, so it's okay if the sequence numbers do not match a previously sent command.
+It then checks to see if the sequence number matches a previously sent command's sequence number. If it does not match, it checks to see if the incoming message is a PropertyChanged message. These can be sent unsolicited by the remote program, so it's okay if the sequence numbers do not match a previously sent command.
 
 Finally, it checks to see if the status is message is set to "OK".
 
