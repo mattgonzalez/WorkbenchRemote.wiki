@@ -1,6 +1,6 @@
 # Protocol
 
-The core concept is that JSON objects are used to send commands, and receive responses and event notifications.  Each packet carries a single JSON object.  Most commands are used to get or set properties.
+The core concept is that JSON objects are used to send commands, and receive responses and event notifications.  Each packet carries a single JSON object.  Most commands are used to get or set a property value.
 
 Commands start with a command object, followed by a sequence object.
 
