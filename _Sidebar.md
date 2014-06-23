@@ -1,6 +1,6 @@
 * [[Home]]
 
 * [[Protocol]]
-  * [[InterprocessConnection|Protocol#wiki-InterprocessConnection]]
+  * [[Interprocess Connection|Protocol#wiki-InterprocessConnection]]
 
-* [[Workbench Remote|Workbench-Remote]]
+* [[Workbench Controller|Workbench-Controller]]
