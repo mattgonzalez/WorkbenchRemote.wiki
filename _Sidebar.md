@@ -1,15 +1,15 @@
 * [[Home]]
 
 * [[Protocol]]
-  * [[Interprocess Connection|Protocol#wiki-InterprocessConnection]]
+  * [[Interprocess Connection|Protocol#wiki-interprocessconnection]]
 
 * [[Remote Client|Remote-Client]]
-  * [[Variables|Remote-Client#wiki-Variables]]
-  * [[Functions|Remote-Client#wiki-Functions]]
-    * [[connectionMade()|Remote-Client#wiki-connectionMade]]
-    * [[connectionLost()|Remote-Client#wiki-connectionLost]]
+  * [[Variables|Remote-Client#wiki-variables]]
+  * [[Functions|Remote-Client#wiki-functions]]
+    * [[connectionMade()|Remote-Client#wiki-connectionmade]]
+    * [[connectionLost()|Remote-Client#wiki-connectionlost]]
     * [[messageReceived()|Remote-Client#wiki-messagereceived-const-memoryblock-message-]]
 
 * [[Workbench Controller|Workbench-Controller]]
 
-* [[Audio Patchbay|Audio-Patchbay]]
+* [[Audio Patchbay|audio-patchbay]]
