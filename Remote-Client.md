@@ -41,3 +41,5 @@ If any of these checks fail, the function returns.
 After error checking, the function then checks to see if the incoming message is of a type that it can handle. There are currently two types; PropertyChanged and GetResponse. In both cases, the function handlePropertyChangedMessage is called.
 
 If the incoming message does not match a type that it can handle, the function returns.
+
+### getProperty( Identifier const ID, var const parameter )
