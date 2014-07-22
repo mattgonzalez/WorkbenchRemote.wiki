@@ -12,6 +12,7 @@ The uint32 variable 'magicNumber' is the magic number written to the start of th
 
 The bool variable 'hostCurrentlyChangingProperty' is used to determine whether the host is currently changing a property. Using a bool variable this way works due to the InterprocessConnection class being set to send callbacks on the message thread.
 
+the LinkedListPointer<InflightCommand> variable 'inflightCommands' is used to store a linked list of inflightCommand pointers.
 ## Functions
 
 ### connectionMade()
@@ -77,3 +78,15 @@ The inflightCommandFound function checks through a list of inflightCommands to s
 If it finds an inflightCommand that matches the sequence number, it removes that inflightCommand from the array, deletes it, and returns true.
 
 If it does not find an inflightCommand that matches the sequence number, it returns false.
+
+## Derived Classes
+
+### InflightCommand
+
+InflightCommand is a derived class that is used to store several variables to keep track of in-flight commands that have been sent across the socket.
+
+The sequence variable is used to check incoming messages to see if they match previously sent message sequence numbers, for error checking purposes.
+
+The time variable is used to store the time the message was sent.
+
+The nextListItem variable is used to point to the next inflightCommand in the linked list.
