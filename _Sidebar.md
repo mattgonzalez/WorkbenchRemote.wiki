@@ -9,6 +9,10 @@
     * [[connectionMade()|Remote-Client#wiki-connectionmade]]
     * [[connectionLost()|Remote-Client#wiki-connectionlost]]
     * [[messageReceived()|Remote-Client#wiki-messagereceived-const-memoryblock-message-]]
+    * [[getProperty()|Remote-Client#wiki-getproperty-identifier-const-id-var-const-parameter-]]
+    * [[getSystemInfo()|Remote-Client#wiki-getsysteminfo]]
+    * [[sendJSONToSocket()|Remote-Client#wiki-sendjsontosocket-dynamicobject-messageobject-]]
+    * [[inflightCommandFound()|Remote-Client#wiki-inflightcommandfound-int-responsesequence-]]
 
 * [[Workbench Controller|Workbench-Controller]]
 
