@@ -34,7 +34,7 @@ It then starts reading properties out of the JSON string. It first does some err
 
 It then checks to see if the sequence number matches a previously sent command's sequence number. If it does not match, it checks to see if the incoming message is a PropertyChanged message. These can be sent unsolicited by the remote program, so it's okay if the sequence numbers do not match a previously sent command.
 
-Finally, it checks to see if the status is message is set to "OK".
+Finally, it checks to see if the status's message is set to "OK".
 
 If any of these checks fail, the function returns.
 
