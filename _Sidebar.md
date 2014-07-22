@@ -6,6 +6,7 @@
     * [[GetCommand|Protocol#wiki-getcommand]]
       * [[System|Protocol#wiki-system]]
       * [[Talkers|Protocol#wiki-talkers]]
+      * [[Listeners|Protocol#wiki-listeners]]
 * [[Remote Client|Remote-Client]]
   * [[Variables|Remote-Client#wiki-variables]]
   * [[Functions|Remote-Client#wiki-functions]]
