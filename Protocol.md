@@ -75,3 +75,100 @@ the following bytes are sent over the socket:
 ```
 
 Strings are sent without a zero terminator.
+
+## Workbench Controller Commands and Responses
+
+The following is a list of commands that Workbench Remote can send to the Workbench Controller, and the responses for each command.
+
+### GetCommand
+
+GetCommand is a command that requests a property or set of properties from the Workbench Controller. Here is an example GetCommand:
+
+```
+{
+  "GetCommand": {
+    "Foo": {
+    }
+  },
+  "Sequence": 0
+}
+```
+
+The first line, '"GetCommand": {', is the command object. It is interpreted by the Controller as the command being sent across. 
+
+The second line, '"Foo": {', is the message contained within the command. It describes the property or set of properties being requested.
+
+The fifth line, '"Sequence": 0', is the sequence number of the command. The Controller will use this as the sequence number for its response to this command.
+
+The second line is the one part of the GetCommand structure that will vary. 
+
+Here is an example response to a GetCommand:
+
+```
+{
+  "GetResponse": {
+    "System": {
+      "Version": "Streamware Workbench 2.3.23.16",
+      "Talkers": 2,
+      "Listeners": 2
+    }
+  },
+  "Sequence": 3,
+  "Status": "OK"
+}
+```
+
+All responses to GetCommands have three values in common.
+
+First, the GetCommand object is replaced with a GetResponse object.
+
+Second, the sequence number is the same as the sequence number sent along with the original GetCommand message.
+
+Third, the Status string contains a status message. Anything other than a status message of "OK" is an error message that details what went wrong; typically it is due to an invalid GetCommand message being sent.
+
+Below are all the currently implemented properties that can be requested, what sort of responses will be received, and examples of how to structure each of them.
+
+### System
+
+Sending a GetCommand asking for the System property will lead to a response containing several important bits of information about the Workbench Controller, such as the version number and the number of talker and listener streams.
+
+Here's a properly structured System GetCommand:
+
+```
+{
+  "GetCommand": {
+    "System": {
+    }
+  },
+  "Sequence": 0
+}
+```
+
+When sending a System GetCommand, the System object is empty, as the Workbench Controller responds with its full system information; it doesn't support requesting specific aspects of its system information.
+
+A response to a System Getcommand is structured like this:
+
+```
+{
+  "GetResponse": {
+    "System": {
+      "Version": "Streamware Workbench 2.3.23.16",
+      "Talkers": 2,
+      "Listeners": 2
+    }
+  },
+  "Sequence": 3,
+  "Status": "OK"
+}
+```
+
+The structure is similar to the System GetCommand, but there are several new and modified fields.
+
+the System object now contains several values, detailed below.
+
+The Version value is the version number for the Workbench Controller.
+
+The Talkers value is the number of Talker Streams the Workbench Controller has.
+
+The Listeners value is the number of Listener Streams the Workbench Controller has.
+
