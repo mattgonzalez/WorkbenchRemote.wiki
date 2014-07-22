@@ -27,11 +27,11 @@ The connectionLost function is called when the socket has disconnected. It then 
 
 The messageReceived function is called when a message comes in over the socket.
 
-The MemoryBlock parameter is just the JSON string without the magic number or byte count.
+The MemoryBlock parameter is just JSON without the magic number or byte count.
 
-First, this function parses the MemoryBlock into a JSON string, and displays it in the appropriate window in the user interface.
+First, this function parses the MemoryBlock into JSON, and displays it in the appropriate window in the user interface.
 
-It then starts reading properties out of the JSON string. It first does some error checking to make sure this is a valid JSON string. It checks to see if the message has a sequence number, and if it has a status message.  
+It then starts reading properties out of the JSON data. It first does some error checking to make sure this is valid JSON data. It checks to see if the message has a sequence number, and if it has a status message.  
 
 It then checks to see if the sequence number matches a previously sent command's sequence number. If it does not match, it checks to see if the incoming message is a PropertyChanged message. These can be sent unsolicited by the remote program, so it's okay if the sequence numbers do not match a previously sent command.
 
