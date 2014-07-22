@@ -43,3 +43,29 @@ After error checking, the function then checks to see if the incoming message is
 If the incoming message does not match a type that it can handle, the function returns.
 
 ### getProperty( Identifier const ID, var const parameter )
+
+The getProperty function creates a message object out of the passed in parameters, which is then sent to the remote program via the socket with the function sendJSONToSocket. 
+
+In this particular case, the message being sent is a request for a specific property value, which is determined by the passed in parameters.
+
+The ID variable is an Identifier, which is similar to a string variable. It determines which property is being requested.
+
+the parameter variable is used as part of the construction of the message being sent; specifically, it is being used along with the ID variable as a JSON object in the message.
+
+Once sendJSONToSocket is called, the function returns a Result which contains the success or failure of the message being sent across the socket.
+
+### getSystemInfo()
+
+The getSystemInfo function is a wrapper function that calls getProperty, with the necessary variables to request the system information property values. 
+
+In this case, the ID variable is set to Identifiers::System, and the parameter is a new DynamicObject.
+
+It returns a Result on whether sending the message succeeded or failed.
+
+### sendJSONToSocket( DynamicObject &messageObject )
+
+The sendJSONToSocket function has a messageObject passed in, which it converts into a JSON string by writing the messageObject to a MemoryOutputStream. 
+
+It updates the user interface to show the outgoing message, then sends the JSON string across the socket. If it succeeds, it locks for a short interval to create and store the InflightCommand, which is a derived class of RemoteClient. It then returns a Result stating that the message was sent successfully.
+
+If sending the message fails, the function returns an error message stating that the message failed to send properly.
