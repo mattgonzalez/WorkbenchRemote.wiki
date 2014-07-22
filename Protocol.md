@@ -146,7 +146,7 @@ Here's a properly structured System GetCommand:
 
 When sending a System GetCommand, the System object is empty, as the Workbench Controller responds with its full system information; it doesn't support requesting specific aspects of its system information.
 
-A response to a System Getcommand is structured like this:
+A response to a System GetCommand is structured like this:
 
 ```
 {
