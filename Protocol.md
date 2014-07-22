@@ -44,7 +44,7 @@ Workbench will respond with:
 
 Workbench fills out the System property object, and returns a response with the same sequence number as the command.  The Status object indicates the result.
 
-# InterprocessConnection
+## InterprocessConnection
 Workbench Remote uses the JUCE InterprocessConnection class to send and receive data
 over a socket.  The actual data sent over the socket consists of a four byte magic number, 
 followed by a four byte little-endian message length count in bytes, followed by the JSON string.
