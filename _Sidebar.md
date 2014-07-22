@@ -2,7 +2,10 @@
 
 * [[Protocol]]
   * [[Interprocess Connection|Protocol#wiki-interprocessconnection]]
-
+  * [[Workbench Controller Commands and Responses|Protocol#wiki-workbench-controller-commands-and-responses]]
+    * [[GetCommand|Protocol#wiki-getcommand]]
+      * [[System|Protocol#wiki-system]]
+      * [[Talkers|Protocol#wiki-talkers]]
 * [[Remote Client|Remote-Client]]
   * [[Variables|Remote-Client#wiki-variables]]
   * [[Functions|Remote-Client#wiki-functions]]
