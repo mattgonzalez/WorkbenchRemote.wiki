@@ -12,7 +12,7 @@ The uint32 variable 'magicNumber' is the magic number written to the start of th
 
 The bool variable 'hostCurrentlyChangingProperty' is used to determine whether the host is currently changing a property. Using a bool variable this way works due to the InterprocessConnection class being set to send callbacks on the message thread.
 
-the LinkedListPointer<InflightCommand> variable 'inflightCommands' is used to store a linked list of inflightCommand pointers.
+the LinkedListPointer variable 'inflightCommands' is used to store a linked list of inflightCommand pointers.
 ## Functions
 
 ### connectionMade()
