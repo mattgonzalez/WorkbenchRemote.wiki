@@ -13,6 +13,8 @@
     * [[getSystemInfo()|Remote-Client#wiki-getsysteminfo]]
     * [[sendJSONToSocket()|Remote-Client#wiki-sendjsontosocket-dynamicobject-messageobject-]]
     * [[inflightCommandFound()|Remote-Client#wiki-inflightcommandfound-int-responsesequence-]]
+  * [[Derived Classes|Remote-Client#wiki-derived-classes]]
+    * [[InflightCommand|Remote-Client#wiki-inflightcommand]]
 
 * [[Workbench Controller|Workbench-Controller]]
 
