@@ -164,11 +164,11 @@ A response to a System Getcommand is structured like this:
 
 The structure is similar to the System GetCommand, but there are several new and modified fields.
 
-the System object now contains several values, detailed below.
+the System object now contains several name/value pairs, detailed below.
 
-The Version value is the version number for the Workbench Controller.
-
-The Talkers value is the number of Talker Streams the Workbench Controller has.
-
-The Listeners value is the number of Listener Streams the Workbench Controller has.
+|Name |Value|
+|-----|-----|
+|Version|Version number for the Workbench Controller|
+|Talkers|Number of Talker Streams|
+|Listeners|Number of Listener Streams|
 
