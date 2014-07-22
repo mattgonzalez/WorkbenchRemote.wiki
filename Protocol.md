@@ -172,3 +172,102 @@ The System object now contains several name/value pairs, detailed below.
 |Talkers|Number of Talker Streams|
 |Listeners|Number of Listener Streams|
 
+### Talkers
+
+Sending a Getcommand asking for the Talkers property will lead to a response containing detailed information about the talker streams. 
+
+Here's a properly structured Talkers GetCommand:
+
+```
+{
+  "GetCommand": {
+    "Talkers": [
+      {
+        "Index": 0
+      },
+      {
+        "Index": 1
+      }
+    ]
+  },
+  "Sequence": 1
+}
+```
+
+When sending a Talkers GetCommand, the Talkers object should contain an array of JSON name/value pairs, with the name labeled "Index", and the value being the talker stream index number. In the example above, this command would request the first and second talker stream's information.
+
+A response to a Talkers GetCommand is structured like this:
+
+```
+{
+  "GetResponse": {
+    "Talkers": [
+      {
+        "Index": 0,
+        "Name": "Talker Stream 1",
+        "StreamID": "0",
+        "DestinationAddress": "91-e0-f0-00-fe-00",
+        "Subtype": 2,
+        "ChannelCount": 8,
+        "Active": false,
+        "FaultInjection": {
+          "CorruptPackets": {
+            "Enabled": false,
+            "Percent": "0"
+          },
+          "DuplicatePackets": {
+            "Enabled": false,
+            "Percent": "0"
+          },
+          "TimestampJitter": {
+            "Enabled": false,
+            "Percent": "0"
+          },
+          "TimestampJump": {
+            "Enabled": false,
+            "Percent": "0",
+            "Amount": "0"
+          }
+        }
+      }
+    ]
+  },
+  "Sequence": 1,
+  "Status": "OK"
+}
+```
+ 
+The structure is similar to the Talkers GetCommand, but now the Talkers object is filled with an array of detailed information about the requested talker streams.
+
+The Talkers object now contains both name/value pairs, and several objects within it as well.
+
+First, here are the name/value pairs:
+
+|Name|Value|
+|----|-----|
+|Index|Index of the Talker Stream|
+|Name|Name of the Talker Stream|
+|DestinationAddress|The Talker Stream's current destination address|
+|Subtype|The Talker Stream's current subtype|
+|ChannelCount|The Talker Stream's current channel count|
+
+Next, we have the FaultInjection Object, which contains several objects detailing the current fault injection settings:
+
+|Name|Value|
+|----|-----|
+|CorruptPackets|What percentage of packets are corrupted|
+|DuplicatePackets|What percentage of packets are duplicated|
+|TimestampJitter|How often timestamp jitter is inserted|
+|TimestampJump|How often a timestamp jump occurs, and how frequently|
+
+The name/value pairs within those objects are as follows:
+
+|Name|Value|
+|----|-----|
+|Enabled|Whether fault injection for this type of fault is enabled|
+|Percent|How frequently this type of fault injection occurs|
+|Amount|How large a timestamp jump will occur|
+
+The third name/value pair, Amount, only applies to the TimestampJump object.
+
+### Listeners
