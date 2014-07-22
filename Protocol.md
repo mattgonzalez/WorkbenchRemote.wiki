@@ -164,7 +164,7 @@ A response to a System Getcommand is structured like this:
 
 The structure is similar to the System GetCommand, but there are several new and modified fields.
 
-the System object now contains several name/value pairs, detailed below.
+The System object now contains several name/value pairs, detailed below.
 
 |Name |Value|
 |-----|-----|
