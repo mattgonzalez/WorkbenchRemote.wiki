@@ -69,3 +69,11 @@ The sendJSONToSocket function has a messageObject passed in, which it converts i
 It updates the user interface to show the outgoing message, then sends the JSON string across the socket. If it succeeds, it locks for a short interval to create and store the InflightCommand, which is a derived class of RemoteClient. It then returns a Result stating that the message was sent successfully.
 
 If sending the message fails, the function returns an error message stating that the message failed to send properly.
+
+### inflightCommandFound( int responseSequence )
+
+The inflightCommandFound function checks through a list of inflightCommands to see if any of them match the current received message's sequence number. It locks during the process.
+
+If it finds an inflightCommand that matches the sequence number, it removes that inflightCommand from the array, deletes it, and returns true.
+
+If it does not find an inflightCommand that matches the sequence number, it returns false.
