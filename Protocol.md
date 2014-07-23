@@ -250,6 +250,7 @@ First, here are the name/value pairs:
 |DestinationAddress|The Talker Stream's current destination address|
 |Subtype|The Talker Stream's current subtype|
 |ChannelCount|The Talker Stream's current channel count|
+|Active|Whether the Talker Stream is active|
 
 Next, we have the FaultInjection Object, which contains several objects detailing the current fault injection settings:
 
@@ -271,3 +272,165 @@ The name/value pairs within those objects are as follows:
 The third name/value pair, Amount, only applies to the TimestampJump object.
 
 ### Listeners
+
+Sending a Getcommand asking for the Listeners property will lead to a response containing detailed information about the listener streams.
+
+The formatting for the Listeners GetCommand is nearly identical to that of the Talkers GetCommand. Here's a properly structured example:
+
+```
+{
+  "GetCommand": {
+    "Listeners": [
+      {
+        "Index": 0
+      },
+      {
+        "Index": 1
+      }
+    ]
+  },
+  "Sequence": 2
+}
+``` 
+
+As you can see, the only change is the name for the object inside the GetCommand.
+
+The response, however, is different from that of a Talkers GetResponse. Here's how a Listeners GetResponse is structured:
+
+```
+{
+  "GetResponse": {
+    "Listeners": [
+      {
+        "Index": 0,
+        "Name": "Listener Stream 1",
+        "StreamID": "91e0f000fe000080",
+        "DestinationAddress": "91-e0-f0-00-fe-80",
+        "Subtype": 2,
+        "ChannelCount": 8,
+        "Active": false
+      }
+    ]
+  },
+  "Sequence": 2,
+  "Status": "OK"
+}
+```
+
+The Listeners object contains a set of name/value pairs detailing the requested listener stream's information. Here's what each name/value pair refers to:
+
+|Name|Value|
+|----|-----|
+|Index|Index of the Listener Stream|
+|Name|Name of the Listener Stream|
+|StreamID|The Listener Stream's Stream ID|
+|DestinationAddress|The Listener Stream's current destination address|
+|Subtype|The Listener Stream's current subtype|
+|ChannelCount|The Listener Stream's current channel count|
+|Active|Whether the Listener Stream is active|
+
+### SetCommand
+
+SetCommand is a command that tells the Workbench Controller to change the value of a property. Here is an example SetCommand:
+
+```
+{
+  "SetCommand": {
+    "Talkers": [
+      {
+        "Index": 0,
+        "StreamID": "0"
+      }
+    ]
+  },
+  "Sequence": 0
+}
+```
+
+SetCommands need to specify if they are setting a property for a talker or listener stream, and which talker or listener steam they want to set the property for. You can set multiple properties for multiple streams in the same SetCommand; however, you cannot set the properties for both talker and listener streams in the same SetCommand.
+
+Here's an example SetCommand, setting some properties for 2 talker streams:
+
+```
+{
+  "SetCommand": {
+    "Talkers": [
+      {
+        "Index": 0,
+        "StreamID": "0",
+        "ChannelCount": 5
+      },
+      {
+        "Index": 1,
+        "Subtype: 2
+      }
+    ]
+  },
+  "Sequence": 24
+}
+``` 
+
+For talker streams, here are the properties you can set, and their variable type:
+
+|Name|Value|Variable Type|
+|----|-----|-------------|
+|DestinationAddress|The Talker Stream's current destination address|String|
+|Subtype|The Talker Stream's current subtype|Integer|
+|ChannelCount|The Talker Stream's current channel count|Integer|
+|Active|Whether the Talker Stream is active|Boolean|
+
+For listener streams, you can set the same properties as talker streams, along with one additional property:
+
+|Name|Value|Variable Type|
+|----|-----|-------------|
+|StreamID|The Listener Stream's Stream ID|String|
+
+A response to a SetCommand is structured like this:
+
+```
+{
+  "SetResponse": {
+    "Talkers": [
+      {
+        "Index": 0
+      }
+    ]
+  },
+  "Sequence": 29,
+  "Status": "OK"
+}
+```
+
+The SetResponse will contain the indexes of the talker or listener streams that were set, along with a status message. If the status message is anything other than "OK", it is an error message, typically meaning an invalid value was sent for a property, such as an out of range subtype.
+
+## Workbench Controller Event Notifications
+
+There are times when the Workbench Controller will send unsolicited messages to the Workbench Remote.
+
+Currently there is only one message type that is sent unsolicited, which is documented below.
+
+### PropertyChanged
+
+A PropertyChanged message is sent from the Workbench Controller to the Workbench Remote whenever a stream's property is changed directly on the Workbench Controller.
+
+It uses its own set of sequence numbers, and therefore bypasses the usual error checking of sequence numbers matching previously sent commands.
+
+Here is an example of a PropertyChanged message:
+
+```
+{
+  "PropertyChanged": {
+    "Talkers": [
+      {
+        "Index": 0,
+        "StreamID": "2"
+      }
+    ]
+  },
+  "Sequence": 19
+}
+```
+
+These messages will only contain a single changed property value. In the above example, the StreamID for the first talker stream was changed on the Workbench Controller.
+
+The Workbench Remote updates these properties accordingly as they come in; this way, you do not have to request the talker or listener stream's information again after it has been changed locally on the Workbench Controller; the Workbench Remote will have the new values as soon as you make the change on the Workbench Controller.
