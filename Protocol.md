@@ -370,7 +370,7 @@ Here's an example SetCommand, setting some properties for 2 talker streams:
 }
 ``` 
 
-For talker streams, here are the properties you can set, and their variable type:
+For both talker and listener streams, here are the properties you can set, and their variable type:
 
 |Name|Value|Variable Type|
 |----|-----|-------------|
@@ -378,11 +378,6 @@ For talker streams, here are the properties you can set, and their variable type
 |Subtype|The Talker Stream's current subtype|Number|
 |ChannelCount|The Talker Stream's current channel count|Number|
 |Active|Whether the Talker Stream is active|Boolean|
-
-For listener streams, you can set the same properties as talker streams, along with one additional property:
-
-|Name|Value|Variable Type|
-|----|-----|-------------|
 |StreamID|The Listener Stream's Stream ID|String|
 
 A response to a SetCommand is structured like this:
