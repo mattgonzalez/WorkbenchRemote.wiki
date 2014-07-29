@@ -164,13 +164,13 @@ A response to a System GetCommand is structured like this:
 
 The structure is similar to the System GetCommand, but there are several new and modified fields.
 
-The System object now contains several name/value pairs, detailed below.
+The System object now contains several name/value pairs, detailed below, along with their variable types.
 
-|Name |Value|
-|-----|-----|
-|Version|Version number for the Workbench Controller|
-|Talkers|Number of Talker Streams|
-|Listeners|Number of Listener Streams|
+|Name |Value|Variable Types|
+|-----|-----|--------------|
+|Version|Version number for the Workbench Controller|String|
+|Talkers|Number of Talker Streams|Number|
+|Listeners|Number of Listener Streams|Number|
 
 ### Talkers
 
@@ -241,16 +241,16 @@ The structure is similar to the Talkers GetCommand, but now the Talkers object i
 
 The Talkers object now contains both name/value pairs, and several objects within it as well.
 
-First, here are the name/value pairs:
+First, here are the name/value pairs, along with their variable types:
 
-|Name|Value|
-|----|-----|
-|Index|Index of the Talker Stream|
-|Name|Name of the Talker Stream|
-|DestinationAddress|The Talker Stream's current destination address|
-|Subtype|The Talker Stream's current subtype|
-|ChannelCount|The Talker Stream's current channel count|
-|Active|Whether the Talker Stream is active|
+|Name|Value|Variable Types|
+|----|-----|--------------|
+|Index|Index of the Talker Stream|Number|
+|Name|Name of the Talker Stream|String|
+|DestinationAddress|The Talker Stream's current destination address|String|
+|Subtype|The Talker Stream's current subtype|Number|
+|ChannelCount|The Talker Stream's current channel count|Number|
+|Active|Whether the Talker Stream is active|Boolean|
 
 Next, we have the FaultInjection Object, which contains several objects detailing the current fault injection settings:
 
@@ -261,13 +261,13 @@ Next, we have the FaultInjection Object, which contains several objects detailin
 |TimestampJitter|How often timestamp jitter is inserted|
 |TimestampJump|How often a timestamp jump occurs, and how frequently|
 
-The name/value pairs within those objects are as follows:
+The name/value pairs within those objects, along with their variable types, are as follows:
 
-|Name|Value|
-|----|-----|
-|Enabled|Whether fault injection for this type of fault is enabled|
-|Percent|How frequently this type of fault injection occurs|
-|Amount|How large a timestamp jump will occur|
+|Name|Value|Variable Types|
+|----|-----|--------------|
+|Enabled|Whether fault injection for this type of fault is enabled|Boolean|
+|Percent|How frequently this type of fault injection occurs|String|
+|Amount|How large a timestamp jump will occur|String|
 
 The third name/value pair, Amount, only applies to the TimestampJump object.
 
@@ -317,17 +317,17 @@ The response, however, is different from that of a Talkers GetResponse. Here's h
 }
 ```
 
-The Listeners object contains a set of name/value pairs detailing the requested listener stream's information. Here's what each name/value pair refers to:
+The Listeners object contains a set of name/value pairs detailing the requested listener stream's information. Here's what each name/value pair refers to, and their variable type:
 
-|Name|Value|
-|----|-----|
-|Index|Index of the Listener Stream|
-|Name|Name of the Listener Stream|
-|StreamID|The Listener Stream's Stream ID|
-|DestinationAddress|The Listener Stream's current destination address|
-|Subtype|The Listener Stream's current subtype|
-|ChannelCount|The Listener Stream's current channel count|
-|Active|Whether the Listener Stream is active|
+|Name|Value|Variable Type|
+|----|-----|-------------|
+|Index|Index of the Listener Stream|Number|
+|Name|Name of the Listener Stream|String|
+|StreamID|The Listener Stream's Stream ID|String|
+|DestinationAddress|The Listener Stream's current destination address|String|
+|Subtype|The Listener Stream's current subtype|Number|
+|ChannelCount|The Listener Stream's current channel count|Number|
+|Active|Whether the Listener Stream is active|Boolean|
 
 ### SetCommand
 
@@ -375,8 +375,8 @@ For talker streams, here are the properties you can set, and their variable type
 |Name|Value|Variable Type|
 |----|-----|-------------|
 |DestinationAddress|The Talker Stream's current destination address|String|
-|Subtype|The Talker Stream's current subtype|Integer|
-|ChannelCount|The Talker Stream's current channel count|Integer|
+|Subtype|The Talker Stream's current subtype|Number|
+|ChannelCount|The Talker Stream's current channel count|Number|
 |Active|Whether the Talker Stream is active|Boolean|
 
 For listener streams, you can set the same properties as talker streams, along with one additional property:
