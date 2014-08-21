@@ -329,6 +329,26 @@ The Listeners object contains a set of name/value pairs detailing the requested 
 |ChannelCount|The Listener Stream's current channel count|Number|
 |Active|Whether the Listener Stream is active|Boolean|
 
+### LinkState
+
+Sending a Getcommand asking for the LinkState property will lead to a response containing detailed information about the listener streams.
+
+The formatting for the LinkState GetCommand is nearly identical to that of the other GetCommands. Here's a properly structured example:
+
+```
+{
+  "GetCommand": {
+    "LinkState": {
+    }
+  },
+  "Sequence": 13
+}
+```
+
+The response for a LinkState GetCommand is different from how the previous responses have been structured. Here's how a LinkState GetResponse is structured:
+
+
+ 
 ### SetCommand
 
 SetCommand is a command that tells the Workbench Controller to change the value of a property. Here is an example SetCommand:
