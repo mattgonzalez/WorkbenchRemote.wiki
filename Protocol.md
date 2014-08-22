@@ -152,9 +152,10 @@ A response to a System GetCommand is structured like this:
 {
   "GetResponse": {
     "System": {
-      "Version": "Streamware Workbench 2.3.23.16",
+      "Version": "Streamware Workbench 2.3.35",
       "Talkers": 2,
-      "Listeners": 2
+      "Listeners": 2,
+	  "BroadRReachSupported": true
     }
   },
   "Sequence": 3,
@@ -171,6 +172,7 @@ The System object now contains several name/value pairs, detailed below, along w
 |Version|Version number for the Workbench Controller|String|
 |Talkers|Number of Talker Streams|Number|
 |Listeners|Number of Listener Streams|Number|
+|BroadRReachSupported|Whether BroadR-Reach is supported|Boolean|
 
 ### Talkers
 
@@ -331,7 +333,7 @@ The Listeners object contains a set of name/value pairs detailing the requested 
 
 ### LinkState
 
-Sending a Getcommand asking for the LinkState property will lead to a response containing detailed information about the listener streams.
+Sending a Getcommand asking for the LinkState property will lead to a response containing detailed information about the link state.
 
 The formatting for the LinkState GetCommand is nearly identical to that of the other GetCommands. Here's a properly structured example:
 
@@ -347,8 +349,102 @@ The formatting for the LinkState GetCommand is nearly identical to that of the o
 
 The response for a LinkState GetCommand is different from how the previous responses have been structured. Here's how a LinkState GetResponse is structured:
 
+```
+{
+  "GetResponse": {
+    "LinkState": {
+	  "ConnectState": false,
+	  "DuplexState": "full duplex",
+	  "TransmitSpeed": 0,
+	  "ReceiveSpeed": 0,
+	  "AutoNegotiation": false,
+	  "EthernetMode": "BroadR-Reach",
+	  "BroadRReachMode": "Master" 
+    }
+  },
+  "Sequence": 13,
+  "Status": "OK"
+}
+```
 
- 
+The LinkState object contains a set of name/value pairs detailing the linkstate's information. Here's what each name/value pair refers to, and their variable type:
+
+|Name|Value|Variable Type|
+|----|-----|-------------|
+|ConnectState|Whether the link is connected|Boolean|
+|DuplexState|The current duplex state|String|
+|TransmitSpeed|The transmit speed|Number|
+|ReceiveSpeed|The receive speed|Number|
+|AutoNegotiation|Whether it is set to auto negotiate|Boolean|
+|EthernetMode|The ethernet mode|String|
+|BroadRReachMode|The BroadR-Reach mode|String|
+
+
+### WorkbenchSettings
+
+
+Sending a Getcommand asking for the WorkbenchSettings property will lead to a response containing detailed information about settings for Workbench.
+
+The formatting for the WorkbenchSettings GetCommand is nearly identical to that of the other GetCommands. Here's a properly structured example:
+
+```
+{
+  "GetCommand": {
+    "WorkbenchSettings": {
+    }
+  },
+  "Sequence": 13
+}
+```
+
+The response for a WorkbenchSettings GetCommand is different from how the previous responses have been structured. Here's how a WorkbenchSettings GetResponse is structured:
+
+```
+{
+  "GetResponse": {
+    "WorkbenchSettings": {
+	  "StaticPTPRole": "Grandmaster",
+	  "PTPSendFollowupTLV": true,
+	  "PTPSendAnnounce": false,
+	  "PTPSendsignalingFlag": false,
+	  "PTPDelayRequest": {
+	    "Enabled": true,
+	    "Milliseconds": 1000 
+      },
+	  "TalkerPresentationOffsetMsec": 0,
+	  "ListenerPresentationOffsetMsec": 0,
+	  "SpdifLocked": false,
+	  "EthernetMode": "BroadR-Reach",
+	  "BroadRReachMode": "Master"
+  },
+  "Sequence": 13,
+  "Status": "OK"
+}
+```
+
+The WorkbenchSettings object contains a set of name/value pairs detailing the settings tab of Workbench. Here's what each name/value pair refers to, and their variable type:
+
+|Name|Value|Variable Type|
+|----|-----|-------------|
+|StaticPTPRole|What the PTP role is set to|String|
+|PTPSendFollowupTLV|Whether Workbench is sending Followup TLV's|Boolean|
+|PTPSendAnnounce|Whether Workbench is sending announce messages|Boolean|
+|PTPSendsignalingFlag|Whether Workbench is sending signaling messages|Boolean|
+|PTPDelayRequest|Object containing DelayRequest information|Object|
+|TalkerPresentationOffsetMsec|The talker presentation time offset|Number|
+|ListenerPresentationOffsetMsec|The talker presentation time offset|Number|
+|SpdifLocked|Whether Spdif is locked|Boolean|
+|EthernetMode|The ethernet mode|String|
+|BroadRReachMode|The BroadR-Reach mode|String|
+
+Inside the Workbench object is another object, labeled PTPDelayRequest. It contains two name/value pairs, detailed below:
+
+|Name|Value|Variable Type|
+|----|-----|-------------|
+|Enabled|Whether Workbench is sending delay requests|Boolean|
+|Milliseconds|How frequently Workbench is sending delay requests|Number|
+
+The second field, Milliseconds, will not be present if Enabled is set to false.
 ### SetCommand
 
 SetCommand is a command that tells the Workbench Controller to change the value of a property. Here is an example SetCommand:
@@ -449,3 +545,5 @@ Here is an example of a PropertyChanged message:
 These messages will only contain a single changed property value. In the above example, the StreamID for the first talker stream was changed on the Workbench Controller.
 
 The Workbench Remote updates these properties accordingly as they come in; this way, you do not have to request the talker or listener stream's information again after it has been changed locally on the Workbench Controller; the Workbench Remote will have the new values as soon as you make the change on the Workbench Controller.
+
+The exception to this is when the link state has changed. When that happens, Workbench will send a fully detailed link state object, containing everything that changed. It will look almost identical to the LinkState object structure listed up above, but will have the property PropertyChanged instead of GetResponse.
