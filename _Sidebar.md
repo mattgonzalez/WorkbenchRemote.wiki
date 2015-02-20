@@ -7,6 +7,8 @@
       * [[System|Protocol#wiki-system]]
       * [[Talkers|Protocol#wiki-talkers]]
       * [[Listeners|Protocol#wiki-listeners]]
+      * [[LinkState|Protocol#wiki-linkstate]]
+      * [[WorkbenchSettings|Protocol#wiki-workbenchsettings]]
     * [[SetCommand|Protocol#wiki-setcommand]]
   * [[Workbench Controller Event Notifications|Protocol#wiki-workbench-controller-event-notifications]]
     * [[PropertyChanged|Protocol#wiki-propertychanged]]
