@@ -10,6 +10,7 @@
       * [[LinkState|Protocol#wiki-linkstate]]
       * [[WorkbenchSettings|Protocol#wiki-workbenchsettings]]
     * [[SetCommand|Protocol#wiki-setcommand]]
+      * [[Talkers/Listeners|Protocol#wiki-talkerslisteners]] 
   * [[Workbench Controller Event Notifications|Protocol#wiki-workbench-controller-event-notifications]]
     * [[PropertyChanged|Protocol#wiki-propertychanged]]
 * [[Remote Client|Remote-Client]]

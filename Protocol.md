@@ -463,9 +463,13 @@ SetCommand is a command that tells the Workbench Controller to change the value 
 }
 ```
 
-SetCommands need to specify if they are setting a property for a talker or listener stream, and which talker or listener steam they want to set the property for. You can set multiple properties for multiple streams in the same SetCommand; however, you cannot set the properties for both talker and listener streams in the same SetCommand.
+There are several implemented SetCommands, documented below:
 
-Here's an example SetCommand, setting some properties for 2 talker streams:
+### Talkers/Listeners
+ 
+A Talker/Listener SetCommand needs to specify if it is setting a property for a talker or listener stream, and which talker or listener steam it wants to set the property for. You can set multiple properties for multiple streams in the same SetCommand; however, you cannot set the properties for both talker and listener streams in the same SetCommand.
+
+Here's an example Talker SetCommand, setting some properties for 2 talker streams:
 
 ```
 {
@@ -490,13 +494,14 @@ For both talker and listener streams, here are the properties you can set, and t
 
 |Name|Value|Variable Type|
 |----|-----|-------------|
-|DestinationAddress|The Talker Stream's current destination address|String|
-|Subtype|The Talker Stream's current subtype|Number|
-|ChannelCount|The Talker Stream's current channel count|Number|
-|Active|Whether the Talker Stream is active|Boolean|
-|StreamID|The Listener Stream's Stream ID|String|
+|DestinationAddress|The stream's current destination address|String|
+|Subtype|The stream's current subtype|Number|
+|ChannelCount|The stream's current channel count|Number|
+|Active|Whether the stream is active|Boolean|
+|StreamID|The stream's Stream ID|String|
+|AutoStart|Whether the stream should start upon start-up|Boolean|
 
-A response to a SetCommand is structured like this:
+A response to a Talker/Listener SetCommand is structured like this:
 
 ```
 {
