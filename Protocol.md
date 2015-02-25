@@ -555,7 +555,7 @@ There are two properties that require being inside a PTPDelayRequest object with
 |Enabled|Whether Workbench is sending delay requests|Boolean|
 |Milliseconds|How frequently Workbench is sending delay requests|Number|
 
-Here's an example WorkbenchSettings SetCommand, setting one of the values within the PTPDelayRequest object:
+Here's an example WorkbenchSettings SetCommand, setting the values within the PTPDelayRequest object:
 
 ```
 {
