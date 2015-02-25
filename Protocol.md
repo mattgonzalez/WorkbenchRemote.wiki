@@ -519,6 +519,73 @@ A response to a Talker/Listener SetCommand is structured like this:
 
 The SetResponse will contain the indexes of the talker or listener streams that were set, along with a status message. If the status message is anything other than "OK", it is an error message, typically meaning an invalid value was sent for a property, such as an out of range subtype.
 
+### WorkbenchSettings
+
+A WorkbenchSettings SetCommand lets you modify a variety of settings for Workbench. Here's an example of a WorkbenchSettings SetCommand:
+
+```
+{
+  "SetCommand": {
+    "WorkbenchSettings": {
+      "StaticPTPRole": "Follower"
+    }
+  },
+  "Sequence": 53
+}
+```
+
+Here are the properties that can be set via a WorkbenchSettings SetCommand:
+
+|Name|Value|Variable Type|
+|----|-----|-------------|
+|StaticPTPRole|What the PTP role is set to|String|
+|PTPSendFollowupTLV|Whether Workbench is sending Followup TLV's|Boolean|
+|PTPSendAnnounce|Whether Workbench is sending announce messages|Boolean|
+|PTPSendsignalingFlag|Whether Workbench is sending signaling messages|Boolean|
+|TalkerPresentationOffsetMsec|The talker presentation time offset|Number|
+|ListenerPresentationOffsetMsec|The talker presentation time offset|Number|
+|SpdifLocked|Whether Spdif is locked|Boolean|
+|EthernetMode|The ethernet mode|String|
+|BroadRReachMode|The BroadR-Reach mode|String|
+
+There are two properties that require being inside a PTPDelayRequest object within the WorkbenchSettings object:
+
+|Name|Value|Variable Type|
+|----|-----|-------------|
+|Enabled|Whether Workbench is sending delay requests|Boolean|
+|Milliseconds|How frequently Workbench is sending delay requests|Number|
+
+Here's an example WorkbenchSettings SetCommand, setting one of the values within the PTPDelayRequest object:
+
+```
+{
+  "SetCommand": {
+    "WorkbenchSettings": {
+      "PTPDelayRequest": {
+        "Enabled": true,
+        "Milliseconds": 2000
+      }
+    }
+  },
+  "Sequence": 56
+}
+```
+
+A response to a WorkbenchSettings SetCommand is structured like this:
+
+```
+{
+  "GetResponse": {
+    "WorkbenchSettings": {
+    }
+  },
+  "Sequence": 204,
+  "Status": "OK"
+}
+```
+
+The SetResponse will contain a sequence number and a status message. The sequence number should match the sequence number of the SetCommand it is responding to, and the status message should say OK.If the status message is anything other than "OK", it is an error message, typically meaning an invalid value was sent for a property.
+
 ## Workbench Controller Event Notifications
 
 There are times when the Workbench Controller will send unsolicited messages to the Workbench Remote.
